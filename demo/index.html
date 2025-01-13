@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" data-nui-light-direction="top-right">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neumo UI - CSS Library</title>
+    <meta name="description"
+        content="Neumorphism CSS toolkit with light/dark mode, utilities, and theming. Build soft, tactile UIs with pure CSS.">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Neumo UI - CSS Library">
+    <meta property="og:description" content="Neumorphism CSS toolkit with light/dark mode, utilities, and theming.">
+    <meta property="og:url" content="https://jsanchez91.github.io/neumo-ui/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Neumo UI - CSS Library">
+    <meta name="twitter:description" content="Neumorphism CSS toolkit with light/dark mode, utilities, and theming.">
+    <link rel="stylesheet" href="./styles.css">
+    <link id="theme-link" rel="stylesheet" href="./themes/default.css">
+    <style>
+        :root {
+            --doc-primary: #2f6df6;
+            --doc-muted: #667085;
+            --doc-surface: light-dark(#ffffff, #0b0f14);
+            --doc-surface-2: light-dark(#f3f4f6, #0f1720);
+            --doc-border: light-dark(#e5e7eb, #1f2a3a);
+        }
+
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+            color: var(--nui-text-color);
+        }
+
+        header.site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--doc-surface);
+            border-bottom: 1px solid var(--doc-border);
+        }
+
+        .site-header__inner {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            align-items: center;
+        }
+
+        .control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--doc-muted);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+        }
+
+        aside.sidebar {
+            position: sticky;
+            top: 70px;
+            height: calc(100dvh - 90px);
+            padding-right: 16px;
+            border-right: 1px solid var(--doc-border);
+        }
+
+        .sidebar h2 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 8px 10px;
+            color: inherit;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar nav a:hover {
+            background: var(--doc-surface-2);
+        }
+
+        main {
+            display: grid;
+            gap: 44px;
+        }
+
+        main header.page {
+            margin-bottom: 0;
+        }
+
+        section.box {
+            padding: 28px;
+            border-radius: 18px;
+        }
+
+        section+section {
+            margin-top: 0;
+        }
+
+        .component-grid {
+            display: grid;
+            gap: 28px;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        }
+
+        .card {
+            padding: 18px;
+            border-radius: 16px;
+        }
+
+        .kbd {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            background: var(--doc-surface-2);
+            padding: 2px 6px;
+            border-radius: 6px;
+            border: 1px solid var(--doc-border);
+        }
+
+        .code-example {
+            background: var(--doc-surface-2);
+            border: 1px solid var(--doc-border);
+            padding: 14px;
+            border-radius: 10px;
+            font-family: ui-monospace, monospace;
+            overflow: auto;
+        }
+
+        .inline-tip {
+            color: var(--doc-muted);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .demo-surface {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 26px;
+        }
+
+        .pill {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+            padding: 2px 8px;
+            border: 1px solid var(--doc-border);
+            border-radius: 999px;
+            font-size: 12px;
+        }
+
+        .muted {
+            color: var(--doc-muted);
+        }
+
+        /* Mejora de jerarquía visual: espacio bajo títulos */
+        section.box>h1,
+        section.box>h2,
+        section.box>h3 {
+            margin-bottom: 14px;
+            line-height: 1.25;
+        }
+
+        .card h3,
+        .card h4 {
+            margin: 0 0 10px 0;
+            line-height: 1.25;
+        }
+
+        /* Separación extra en ejemplos de código dentro de tarjetas */
+        .card .code-example {
+            margin-top: 8px;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            left: 8px;
+            top: -40px;
+            background: var(--doc-surface-2);
+            border: 1px solid var(--doc-border);
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: top 0.2s ease;
+        }
+
+        .skip-link:focus {
+            top: 8px;
+            outline: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .site-header__inner {
+                flex-wrap: wrap;
+                gap: 10px 12px;
+            }
+
+            .controls {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            aside.sidebar {
+                position: static;
+                height: auto;
+                padding-right: 0;
+                border-right: none;
+                border-bottom: 1px solid var(--doc-border);
+                padding-bottom: 12px;
+            }
+
+            .component-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-surface {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <noscript>Este sitio funciona mejor con JavaScript habilitado. Aún puedes leer el contenido principal.</noscript>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <div class="brand">
+                <span class="pill">Neumo UI</span>
+                <span class="muted">Neumorphism CSS Toolkit</span>
+            </div>
+            <div class="controls">
+                <label class="control"> Theme
+                    <select id="theme-select">
+                        <option value="default" selected>Default</option>
+                        <option value="ocean">Ocean</option>
+                        <option value="cloud">Cloud</option>
+                    </select>
+                </label>
+                <div class="control"> Mode
+                    <label><input type="radio" name="mode" value="auto" checked> Auto</label>
+                    <label><input type="radio" name="mode" value="light"> Light</label>
+                    <label><input type="radio" name="mode" value="dark"> Dark</label>
+                </div>
+                <label class="control"> Direction
+                    <select id="dir-select">
+                        <option value="top-left">Top-Left</option>
+                        <option value="top-right" selected>Top-Right</option>
+                        <option value="bottom-left">Bottom-Left</option>
+                        <option value="bottom-right">Bottom-Right</option>
+                    </select>
+                </label>
+                <label class="control">
+                    <input id="native-toggle" type="checkbox"> Load native.css
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar" aria-label="Contents">
+            <h2>Contents</h2>
+            <nav>
+                <a href="#intro">Introduction</a>
+                <a href="#caracteristicas">Features</a>
+                <a href="#personalizacion">Customization</a>
+                <a href="#nativos">Native styles</a>
+                <a href="#checkbox-radio">Checkbox & Radio</a>
+                <a href="#utilidades">Neumorphism utilities</a>
+                <a href="#temas">Themes</a>
+            </nav>
+        </aside>
+
+        <main id="main">
+            <header class="page">
+                <h1>Neumo UI</h1>
+                <p class="muted">CSS library based on variables and utilities to build neumorphism interfaces.
+                    Supports light/dark mode and theming.</p>
+            </header>
+
+            <section class="box nui-neuromorphic" id="intro">
+                <div class="row">
+                    <span class="pill">Lightweight</span>
+                    <span class="pill">Pure CSS</span>
+                    <span class="pill">Themes</span>
+                    <span class="pill">Light/Dark</span>
+                </div>
+                <p class="inline-tip">Use <span class="kbd">.nui-neuromorphic</span> for raised and <span
+                        class="kbd">.nui-neuromorphic-inset</span> for inset. Add <span
+                        class="kbd">.nui-clickable</span> to enable press feedback.</p>
+            </section>
+
+            <section class="box nui-neuromorphic" id="caracteristicas">
+                <h2>Features</h2>
+                <div class="component-grid">
+                    <div class="card nui-neuromorphic">
+                        <h3>Light/Dark mode</h3>
+                        <p class="muted">Automatic via <span class="kbd">light-dark()</span> or forced with
+                            <span class="kbd">[data-nui-theme]</span>.
+                        </p>
+                        <div class="code-example">&lt;html data-nui-theme="dark"&gt;&lt;/html&gt;</div>
+                    </div>
+                    <div class="card nui-neuromorphic">
+                        <h3>Light direction</h3>
+                        <p class="muted">Precise control of the relief direction (top/bottom + left/right).</p>
+                        <div class="code-example">&lt;html data-nui-light-direction="top-right"&gt;</div>
+                    </div>
+                    <div class="card nui-neuromorphic">
+                        <h3>Utilities</h3>
+                        <p class="muted">Raised and inset ready to use. Optional press feedback.</p>
+                        <div class="code-example">&lt;div class="nui-neuromorphic"&gt;&lt;/div&gt;
+                            &lt;button class="nui-neuromorphic nui-clickable"&gt;OK&lt;/button&gt;</div>
+                    </div>
+                    <div class="card nui-neuromorphic">
+                        <h3>Themes</h3>
+                        <p class="muted">One CSS file per theme. Load it after <span class="kbd">styles.css</span>.</p>
+                        <div class="code-example">&lt;link rel="stylesheet" href="/themes/cloud.css"&gt;</div>
+                    </div>
+                    <div class="card nui-neuromorphic">
+                        <h3>Native styles</h3>
+                        <p class="muted">Applies styling to inputs, selects and buttons.</p>
+                        <div class="code-example">&lt;link rel="stylesheet" href="/native.css"&gt;</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="box nui-neuromorphic" id="personalizacion">
+                <h2>Quick customization</h2>
+                <div class="component-grid">
+                    <div class="card nui-neuromorphic">
+                        <h3>Load native.css</h3>
+                        <p class="muted">Toggle the switch in the header, or add this <code>&lt;link&gt;</code>:
+                        </p>
+                        <div class="code-example">&lt;link rel="stylesheet" href="/native.css"&gt;</div>
+                    </div>
+                    <div class="card nui-neuromorphic">
+                        <h3>Light/Dark mode</h3>
+                        <p class="muted">Defaults to <span class="kbd">light-dark()</span>. To force:</p>
+                        <div class="code-example">&lt;html data-nui-theme="dark"&gt;
+                            ...
+                            &lt;/html&gt;</div>
+                    </div>
+                    <div class="card nui-neuromorphic">
+                        <h3>Change theme</h3>
+                        <p class="muted">Include the theme CSS after <span class="kbd">styles.css</span>:</p>
+                        <div class="code-example">&lt;link rel="stylesheet" href="/styles.css"&gt;
+                            &lt;link rel="stylesheet" href="/themes/ocean.css"&gt;</div>
+                    </div>
+                    <div class="card nui-neuromorphic">
+                        <h3>Light direction</h3>
+                        <p class="muted">Control via <code>&lt;html&gt;</code> attribute:</p>
+                        <div class="code-example">&lt;html data-nui-light-direction="top-right"&gt;</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="box nui-neuromorphic" id="nativos">
+                <h2>Styles for native elements</h2>
+                <div class="demo-surface">
+                    <div class="card nui-neuromorphic">
+                        <h4>Buttons</h4>
+                        <div class="row">
+                            <button class="nui-clickable">Primary</button>
+                            <button class="small nui-clickable">Small</button>
+                            <button disabled>Disabled</button>
+                        </div>
+                    </div>
+                    <div class="card nui-neuromorphic">
+                        <h4>Inputs</h4>
+                        <div class="row" style="min-width:260px">
+                            <input placeholder="Name" />
+                            <select>
+                                <option>A</option>
+                                <option>B</option>
+                            </select>
+                            <textarea rows="2" placeholder="Message"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <p class="inline-tip">These styles appear when you load <span class="kbd">native.css</span>.</p>
+            </section>
+
+            <section class="box nui-neuromorphic" id="checkbox-radio">
+                <h2>Checkbox & Radio</h2>
+                <div class="demo-surface">
+                    <div class="card nui-neuromorphic">
+                        <h4>Native (via native.css)</h4>
+                        <div class="row" style="min-width:260px">
+                            <label><input type="checkbox"> Option A</label>
+                            <label><input type="checkbox" checked> Option B</label>
+                            <label><input type="radio" name="demo-native" checked> Yes</label>
+                            <label><input type="radio" name="demo-native"> No</label>
+                        </div>
+                        <p class="inline-tip">Load <span class="kbd">native.css</span> to style native inputs
+                            automatically.</p>
+                        <div class="code-example">&lt;link rel="stylesheet" href="/native.css"&gt;</div>
+                    </div>
+                    <div class="card nui-neuromorphic">
+                        <h4>Modular classes</h4>
+                        <div class="row" style="min-width:260px">
+                            <label><input type="checkbox" class="nui-checkbox"> Option A</label>
+                            <label><input type="checkbox" class="nui-checkbox" checked> Option B</label>
+                            <label><input type="radio" class="nui-radio" name="demo-class" checked> Yes</label>
+                            <label><input type="radio" class="nui-radio" name="demo-class"> No</label>
+                        </div>
+                        <p class="inline-tip">Use classes without relying on <span class="kbd">native.css</span>.</p>
+                        <div class="code-example">&lt;input type="checkbox" class="nui-checkbox" /&gt;
+                            &lt;input type="radio" class="nui-radio" /&gt;</div>
+                    </div>
+                </div>
+                <p class="inline-tip">Checked state fills the inner shape using <span class="kbd">background-color:
+                        var(--nui-text-color)</span>.</p>
+            </section>
+
+            <section class="box nui-neuromorphic" id="utilidades">
+                <h2>Neumorphism utilities</h2>
+                <div class="demo-surface">
+                    <div class="card nui-neuromorphic">
+                        <h4>Raised</h4>
+                        <div class="nui-neuromorphic" style="height:80px"></div>
+                        <div class="code-example">&lt;div class="nui-neuromorphic"&gt;&lt;/div&gt;</div>
+                    </div>
+                    <div class="card nui-neuromorphic">
+                        <h4>Inset</h4>
+                        <div class="nui-neuromorphic-inset" style="height:80px"></div>
+                        <div class="code-example">&lt;div class="nui-neuromorphic-inset"&gt;&lt;/div&gt;</div>
+                    </div>
+                    <div class="card nui-neuromorphic">
+                        <h4>Active state</h4>
+                        <button class="nui-neuromorphic nui-clickable" style="padding:10px 16px">Press me</button>
+                        <p class="inline-tip">Add <span class="kbd">.nui-clickable</span> to enable press feedback.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="box nui-neuromorphic" id="temas">
+                <h2>Create a theme</h2>
+                <p class="muted">Define per-mode variables and publish them as a CSS file. Minimal example:</p>
+                <div class="code-example">:root { <br />
+                    --nui-light-bg-color: #ebecf0;<br />
+                    --nui-dark-bg-color: #14130f;<br />
+                    --nui-light-text-color: #8993a2;<br />
+                    --nui-dark-text-color: #a0aec0;<br />
+                    --nui-light-lights: #ffffff;<br />
+                    --nui-dark-lights: #000000;<br />
+                    --nui-light-shadows: #bebebe;<br />
+                    --nui-dark-shadows: #414141;<br />
+                    }</div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const html = document.documentElement;
+        const themeSelect = document.getElementById('theme-select');
+        const themeLink = document.getElementById('theme-link');
+        const dirSelect = document.getElementById('dir-select');
+        const nativeToggle = document.getElementById('native-toggle');
+        const BASE = (function () {
+            // Vite in GH Pages uses a base path; derive it from current document
+            const { pathname } = window.location;
+            // If hosted at /repo/, keep the first segment as base; otherwise ''
+            const parts = pathname.split('/').filter(Boolean);
+            if (parts.length > 0) {
+                // When opening locally as file:/// or at root '/', this yields ''
+                return `/${parts[0]}`;
+            }
+            return '';
+        })();
+
+        // Init from localStorage
+        (function init() {
+            const savedTheme = localStorage.getItem('nui-theme-name') || 'default';
+            const savedMode = localStorage.getItem('nui-mode') || 'auto';
+            const savedDir = localStorage.getItem('nui-dir') || 'top-right';
+            const nativeOn = localStorage.getItem('nui-native') === '1';
+
+            themeSelect.value = savedTheme;
+            themeLink.href = `${BASE}/themes/${savedTheme}.css?v=${Date.now()}`;
+
+            document.querySelectorAll('input[name="mode"]').forEach(r => {
+                r.checked = r.value === savedMode;
+            });
+            applyMode(savedMode);
+
+            dirSelect.value = savedDir;
+            html.setAttribute('data-nui-light-direction', savedDir);
+
+            nativeToggle.checked = nativeOn;
+            if (nativeOn) ensureNativeLink(true);
+        })();
+
+        // Theme change
+        themeSelect.addEventListener('change', () => {
+            const val = themeSelect.value;
+            themeLink.href = `${BASE}/themes/${val}.css?v=${Date.now()}`;
+            localStorage.setItem('nui-theme-name', val);
+        });
+
+        // Mode change
+        document.querySelectorAll('input[name="mode"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                applyMode(e.target.value);
+            });
+        });
+
+        function applyMode(mode) {
+            if (mode === 'auto') {
+                html.removeAttribute('data-nui-theme');
+                html.style.colorScheme = 'light dark';
+            } else {
+                html.setAttribute('data-nui-theme', mode);
+                html.style.colorScheme = mode;
+            }
+            localStorage.setItem('nui-mode', mode);
+        }
+
+        // Direction change
+        dirSelect.addEventListener('change', () => {
+            const val = dirSelect.value;
+            html.setAttribute('data-nui-light-direction', val);
+            localStorage.setItem('nui-dir', val);
+        });
+
+        // Native toggle
+        nativeToggle.addEventListener('change', () => {
+            ensureNativeLink(nativeToggle.checked);
+            localStorage.setItem('nui-native', nativeToggle.checked ? '1' : '0');
+        });
+
+        function ensureNativeLink(enabled) {
+            let link = document.getElementById('native-link');
+            if (enabled) {
+                if (!link) {
+                    link = document.createElement('link');
+                    link.id = 'native-link';
+                    link.rel = 'stylesheet';
+                    link.href = `${BASE}/native.css`;
+                    document.head.appendChild(link);
+                }
+            } else if (link) {
+                link.remove();
+            }
+        }
+    </script>
+</body>
+
+</html>

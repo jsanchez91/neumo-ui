@@ -1,0 +1,24 @@
+/* Theme: Cloud – inspirado en UI neumórfico claro (gris azulado, sombras suaves) */
+:root {
+    /* Surface */
+    --nui-light-bg-color: #e9edf5;
+    /* fondo muy claro ligeramente azulado */
+    --nui-dark-bg-color: hsl(220, 10%, 12%);
+    /* dark profundo azulado */
+
+    /* Text */
+    --nui-light-text-color: #6b7486;
+    /* gris azulado medio para contraste suave */
+    --nui-dark-text-color: #c7d1e2;
+    /* gris azulado claro para dark */
+
+    /* Lights & Shadows */
+    --nui-light-lights: #ffffff;
+    /* luz blanca para relieve */
+    --nui-dark-lights: #000000;
+    /* luz en dark para invertidos */
+    --nui-light-shadows: #c8d1e3;
+    /* sombra suave azulada */
+    --nui-dark-shadows: #1a2333;
+    /* sombra profunda azulada para dark */
+}

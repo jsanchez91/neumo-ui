@@ -1,0 +1,63 @@
+{
+  "name": "neumo-ui",
+  "version": "1.0.0",
+  "description": "Neumorphism CSS toolkit with light/dark mode, utilities and theming.",
+  "main": "dist/styles.css",
+  "style": "dist/styles.css",
+  "exports": {
+    ".": "./dist/styles.css",
+    "./native.css": "./dist/native.css",
+    "./themes/*": "./dist/themes/*.css"
+  },
+  "files": [
+    "dist/styles.css",
+    "dist/native.css",
+    "dist/themes/",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "start": "concurrently \"npm run build:watch\" \"npm run dev\"",
+    "dev": "vite --host",
+    "build": "vite build && npm run build:css",
+    "build:css": "mkdir -p dist/themes && postcss src/styles.css -o dist/styles.css && postcss src/native.css -o dist/native.css && postcss src/themes/default.css -o dist/themes/default.css && postcss src/themes/ocean.css -o dist/themes/ocean.css && postcss src/themes/cloud.css -o dist/themes/cloud.css",
+    "build:watch": "mkdir -p dist/themes && concurrently \"postcss src/styles.css -o dist/styles.css --watch\" \"postcss src/native.css -o dist/native.css --watch\" \"postcss src/themes/default.css -o dist/themes/default.css --watch\" \"postcss src/themes/ocean.css -o dist/themes/ocean.css --watch\" \"postcss src/themes/cloud.css -o dist/themes/cloud.css --watch\"",
+    "lint:css": "stylelint '**/*.css'",
+    "prepublishOnly": "npm run build:css"
+  },
+  "keywords": [
+    "css",
+    "neumorphism",
+    "ui",
+    "themes",
+    "light-dark",
+    "design-system"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jsanchez91/neumo-ui.git"
+  },
+  "homepage": "https://jsanchez91.github.io/neumo-ui/",
+  "bugs": {
+    "url": "https://github.com/jsanchez91/neumo-ui/issues"
+  },
+  "devDependencies": {
+    "autoprefixer": "10.4.20",
+    "concurrently": "8.2.2",
+    "cssnano": "7.0.6",
+    "postcss": "8.4.49",
+    "postcss-cli": "11.0.0",
+    "postcss-import": "16.1.0",
+    "stylelint": "16.13.1",
+    "stylelint-config-standard": "36.0.1",
+    "vite": "6.0.7",
+    "vite-plugin-live-reload": "3.0.1",
+    "caniuse-lite": "1.0.30001733",
+    "postcss-apply": "0.12.0"
+  }
+}

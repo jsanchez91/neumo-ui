@@ -1,0 +1,31 @@
+.nui-checkbox {
+    @apply --nui-control-checkbox-choice;
+}
+
+.nui-radio {
+    @apply --nui-control-radio-choice;
+}
+
+
+.nui-checkbox:checked,
+.nui-radio:checked {
+    @apply --nui-control-choice-checked;
+}
+
+.nui-radio::before {
+    @apply --nui-control-radio-before;
+}
+
+.nui-checkbox::before {
+    @apply --nui-control-checkbox-before;
+}
+
+.nui-checkbox:checked::before,
+.nui-radio:checked::before {
+    @apply --nui-control-choice-before-checked;
+}
+
+/* Ajuste específico para checkbox cuadrado cuando está checked */
+.nui-checkbox:checked {
+    border-radius: 0.25rem;
+}

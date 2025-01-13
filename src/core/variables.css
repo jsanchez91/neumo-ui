@@ -1,0 +1,52 @@
+:root {
+    /* Border radius */
+    --nui-border-radius: 1rem;
+
+    /* Font sizes */
+    --nui-font-size-xs: 0.75rem;
+    --nui-font-size-sm: 0.875rem;
+    --nui-font-size-md: 1rem;
+    --nui-font-size-lg: 1.125rem;
+
+    /* Spacing */
+    --nui-spacing-xs: 0.25rem;
+    --nui-spacing-sm: 0.5rem;
+    --nui-spacing-md: 1rem;
+    --nui-spacing-lg: 1.5rem;
+
+    /* Shadow model */
+    --nui-shadow-offset: 10px;
+    --nui-shadow-blur: 20px;
+    --nui-shadow-intensity: 0.5;
+
+    /* Light direction (unit vector signs) */
+    --nui-direction-x: 1;
+    --nui-direction-y: 1;
+
+    /* Derived layers (use current theme tokens: --nui-lights, --nui-shadows) */
+    --nui-dark-outer-shadow: calc(var(--nui-shadow-offset) * var(--nui-direction-x)) calc(var(--nui-shadow-offset) * var(--nui-direction-y)) var(--nui-shadow-blur) var(--nui-shadows);
+    --nui-dark-inset-shadow: inset calc(var(--nui-shadow-offset) * var(--nui-direction-x)) calc(var(--nui-shadow-offset) * var(--nui-direction-y)) var(--nui-shadow-blur) var(--nui-shadows);
+
+    --nui-dark-outer-light: calc(var(--nui-shadow-offset) * calc(var(--nui-direction-x) * -1)) calc(var(--nui-shadow-offset) * calc(var(--nui-direction-y) * -1)) var(--nui-shadow-blur) var(--nui-lights);
+    --nui-dark-inset-light: inset calc(var(--nui-shadow-offset) * calc(var(--nui-direction-x) * -1)) calc(var(--nui-shadow-offset) * calc(var(--nui-direction-y) * -1)) var(--nui-shadow-blur) var(--nui-lights);
+}
+
+[data-nui-light-direction="top-left"] {
+    --nui-direction-x: 1;
+    --nui-direction-y: 1;
+}
+
+[data-nui-light-direction="top-right"] {
+    --nui-direction-x: -1;
+    --nui-direction-y: 1;
+}
+
+[data-nui-light-direction="bottom-left"] {
+    --nui-direction-x: 1;
+    --nui-direction-y: -1;
+}
+
+[data-nui-light-direction="bottom-right"] {
+    --nui-direction-x: -1;
+    --nui-direction-y: -1;
+}

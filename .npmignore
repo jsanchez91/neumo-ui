@@ -1,0 +1,16 @@
+# Exclude dev assets from npm package
+node_modules
+src
+demo
+vite.config.js
+postcss.config.js
+stylelint.config.js
+specificity-graph
+.devcontainer
+*.lock
+bun.lock
+package-lock.json
+README-dev.md
+
+
+

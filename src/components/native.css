@@ -1,0 +1,73 @@
+/* Estilos base para elementos nativos */
+button,
+select {
+    @apply --nui-neuromorphic;
+
+    padding: var(--nui-spacing-sm) var(--nui-spacing-md);
+    font-size: var(--nui-font-size-md);
+    color: var(--nui-text-color);
+    background: var(--nui-bg-color);
+    outline: none;
+    border-radius: var(--nui-border-radius);
+    transition: all 0.2s ease;
+}
+
+input,
+textarea {
+    @apply --nui-neuromorphic-inset;
+
+    padding: var(--nui-spacing-sm) var(--nui-spacing-md);
+    font-size: var(--nui-font-size-md);
+    color: var(--nui-text-color);
+    background: var(--nui-bg-color);
+    outline: none;
+    border-radius: var(--nui-border-radius);
+    transition: all 0.2s ease;
+}
+
+input[type="checkbox"] {
+    @apply --nui-control-checkbox-choice;
+}
+
+input[type="radio"] {
+    @apply --nui-control-radio-choice;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    @apply --nui-control-choice-checked;
+}
+
+input[type="checkbox"]:checked {
+    border-radius: 0.25rem;
+}
+
+input[type="radio"]::before {
+    @apply --nui-control-radio-before;
+}
+
+input[type="checkbox"]::before {
+    @apply --nui-control-checkbox-before;
+}
+
+input[type="checkbox"]:checked::before,
+input[type="radio"]:checked::before {
+    @apply --nui-control-choice-before-checked;
+}
+
+/* Estados específicos */
+button.nui-clickable:active,
+select:focus {
+    @apply --nui-neuromorphic-inset;
+}
+
+
+
+/* Variantes de tamaño */
+button.small,
+input.small,
+textarea.small,
+select.small {
+    padding: var(--nui-spacing-xs) var(--nui-spacing-sm);
+    font-size: var(--nui-font-size-sm);
+}

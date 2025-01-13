@@ -1,0 +1,20 @@
+.box {
+    background-color: var(--nui-bg-color);
+    padding: var(--nui-padding, var(--nui-spacing-md));
+    margin: var(--nui-margin, 0);
+}
+
+.box--small {
+    --nui-padding: var(--nui-spacing-sm);
+    --nui-margin: var(--nui-spacing-sm);
+}
+
+.box--medium {
+    --nui-padding: var(--nui-spacing-md);
+    --nui-margin: var(--nui-spacing-md);
+}
+
+.box--large {
+    --nui-padding: var(--nui-spacing-lg);
+    --nui-margin: var(--nui-spacing-lg);
+}

@@ -1,0 +1,35 @@
+@import url('./core/variables.css');
+@import url('./core/utilities.css');
+@import url('./utilities/reset.css');
+@import url('./themes/default.css');
+@import url('./classes/box.css');
+@import url('./classes/controls.css');
+
+:root {
+  color-scheme: light dark;
+
+  --nui-text-color: light-dark(var(--nui-light-text-color), var(--nui-dark-text-color));
+  --nui-bg-color: light-dark(var(--nui-light-bg-color), var(--nui-dark-bg-color));
+  --nui-lights: light-dark(var(--nui-light-lights), var(--nui-dark-lights));
+  --nui-shadows: light-dark(var(--nui-light-shadows), var(--nui-dark-shadows));
+}
+
+/* Overrides explícitos por atributo para forzar modo */
+[data-nui-theme="light"] {
+  --nui-text-color: var(--nui-light-text-color);
+  --nui-bg-color: var(--nui-light-bg-color);
+  --nui-lights: var(--nui-light-lights);
+  --nui-shadows: var(--nui-light-shadows);
+}
+
+[data-nui-theme="dark"] {
+  --nui-text-color: var(--nui-dark-text-color);
+  --nui-bg-color: var(--nui-dark-bg-color);
+  --nui-lights: var(--nui-dark-lights);
+  --nui-shadows: var(--nui-dark-shadows);
+}
+
+body {
+  background-color: var(--nui-bg-color);
+  font-family: Cantarell, sans-serif;
+}

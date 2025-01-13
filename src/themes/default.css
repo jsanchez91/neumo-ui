@@ -1,0 +1,15 @@
+:root {
+    /* Background */
+    --nui-light-bg-color: #ebecf0;
+    --nui-dark-bg-color: #212224;
+
+    /* Text */
+    --nui-light-text-color: #8993a2;
+    --nui-dark-text-color: #a0aec0;
+
+    /* Lights and shadows */
+    --nui-light-lights: #ffffff;
+    --nui-dark-lights: #000000;
+    --nui-light-shadows: #bebebe;
+    --nui-dark-shadows: #414141;
+}

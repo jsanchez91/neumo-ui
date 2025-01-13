@@ -1,0 +1,95 @@
+:root {
+    --nui-neuromorphic {
+        background: var(--nui-bg-color);
+        border-radius: var(--nui-border-radius);
+        border: none;
+        box-shadow: var(--nui-dark-outer-shadow), var(--nui-dark-outer-light);
+        transition: all 0.1s ease;
+    }
+
+    --nui-neuromorphic-inset {
+        background: var(--nui-bg-color);
+        border-radius: var(--nui-border-radius);
+        border: none;
+        box-shadow: var(--nui-dark-inset-shadow), var(--nui-dark-inset-light);
+        transition: all 0.1s ease;
+    }
+
+    /* Mixins reutilizables para controles tipo checkbox/radio */
+    --nui-control-radio-choice {
+        @apply --nui-neuromorphic;
+
+        appearance: none;
+        border: 0px solid transparent;
+        width: 1.5rem;
+        height: 1.5rem;
+        padding: 4px;
+        background: var(--nui-bg-color);
+        transition: all 0.2s ease;
+    }
+
+    --nui-control-checkbox-choice {
+        @apply --nui-neuromorphic;
+
+        appearance: none;
+        border: 0px solid transparent;
+        width: 1.5rem;
+        height: 1.5rem;
+        padding: 4px;
+        background: var(--nui-bg-color);
+        transition: all 0.2s ease;
+        border-radius: 0.25rem;
+    }
+
+    --nui-control-choice-checked {
+        @apply --nui-neuromorphic-inset;
+    }
+
+    --nui-control-radio-before {
+        content: "";
+        border: solid var(--nui-text-color);
+        display: block;
+        width: 1rem;
+        height: 1rem;
+        border-radius: calc(infinity * 1px);
+    }
+
+    --nui-control-checkbox-before {
+        content: "";
+        border: solid var(--nui-text-color);
+        display: block;
+        width: 1rem;
+        height: 1rem;
+        border-radius: .2rem;
+    }
+
+    --nui-control-choice-before-checked {
+        background-color: var(--nui-text-color);
+    }
+}
+
+.nui-neuromorphic,
+.nui-neuromorphic-inset-active {
+    @apply --nui-neuromorphic;
+}
+
+.nui-neuromorphic-inset,
+.nui-neuromorphic-active {
+    @apply --nui-neuromorphic-inset;
+}
+
+
+/* Interactividad explícita: agregar .nui-clickable para habilitar efecto :active */
+.nui-clickable {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.nui-clickable.nui-neuromorphic:active {
+    @apply --nui-neuromorphic-inset;
+}
+
+.nui-clickable.nui-neuromorphic-inset:active {
+    @apply --nui-neuromorphic;
+}
