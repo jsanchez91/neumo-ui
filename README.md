@@ -8,16 +8,20 @@ The public demo (GitHub Pages) showcases features, themes, and native styles. It
 
 Once published, the URL will look like `https://jsanchez91.github.io/neumo-ui/`.
 
-### Deploy to GitHub Pages
+## Quick Start
 
-1. Enable GitHub Pages: Settings → Pages → Build and deployment → Source: GitHub Actions.
-2. Ensure the workflow exists at `.github/workflows/deploy.yml` (included).
-3. Push to `main`. The workflow builds with Vite and publishes `dist/`.
-4. If your default branch is different, update the workflow `branches`.
+- Add the base CSS and one theme:
 
-Notes:
-- `vite.config.js` sets `base` dynamically for Pages during CI.
-- The demo root is `demo/` and outputs to `dist/`.
+```html
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/themes/default.css">
+```
+
+- Force mode or light direction (optional):
+
+```html
+<html data-nui-theme="dark" data-nui-light-direction="top-right">
+```
 
 ## Install
 
@@ -31,7 +35,7 @@ bun add neumo-ui
 
 ## Usage
 
-- Base styles only:
+- Vanilla HTML (serve/copy files from `node_modules/neumo-ui/dist/`):
 
 ```html
 <link rel="stylesheet" href="node_modules/neumo-ui/dist/styles.css">
@@ -49,7 +53,7 @@ bun add neumo-ui
 <link rel="stylesheet" href="node_modules/neumo-ui/dist/themes/default.css">
 ```
 
-Or via module exports if your bundler resolves package exports:
+- Bundlers (recommended): use package exports
 
 ```js
 import 'neumo-ui'; // dist/styles.css
@@ -84,14 +88,19 @@ Create a CSS file with the variables:
 
 ## Development
 
-```bash
-npm run dev       # demo server
-npm run build     # build demo + css
-npm run build:css # build css only
-```
+- `npm start`: runs the full dev setup. Starts Vite for the demo site and watches/builds CSS to `dist/` with live reload.
+- `npm run dev`: runs only the Vite dev server for the demo (expects CSS already built or watched).
+- `npm run build`: builds the demo site and all CSS assets.
+- `npm run build:css`: builds only CSS assets to `dist/`.
+
+CSS outputs and purpose:
+- `dist/styles.css`: base Neumo UI styles (utilities, components, variables).
+- `dist/native.css`: optional styles applied to native HTML elements.
+- `dist/themes/*.css`: theme tokens (e.g., `default.css`, `ocean.css`, `cloud.css`). Load after `styles.css`/`native.css` to switch theme.
+
+Dev server: http://localhost:5173 (default)
+Prerequisites for local dev: Node.js 18+
 
 ## License
 MIT
-
-
 
