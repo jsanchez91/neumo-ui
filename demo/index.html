@@ -17,12 +17,14 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Neumo UI - CSS Library">
     <meta name="twitter:description" content="Neumorphism CSS toolkit with light/dark mode, utilities, and theming.">
-    <link rel="stylesheet" href="./styles.css">
-    <link id="theme-link" rel="stylesheet" href="./themes/default.css">
+    <link rel="preload" as="style" href="./styles.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="./styles.css"></noscript>
+    <link id="theme-link" rel="preload" as="style" href="./themes/default.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="./themes/default.css"></noscript>
     <style>
         :root {
             --doc-primary: #2f6df6;
-            --doc-muted: #667085;
+            --doc-muted: light-dark(#51586a, #919dbc);
             --doc-surface: light-dark(#ffffff, #0b0f14);
             --doc-surface-2: light-dark(#f3f4f6, #0f1720);
             --doc-border: light-dark(#e5e7eb, #1f2a3a);
@@ -395,7 +397,7 @@
                 <h2>Styles for native elements</h2>
                 <div class="demo-surface">
                     <div class="card nui-neuromorphic">
-                        <h4>Buttons</h4>
+                        <h3>Buttons</h3>
                         <div class="row">
                             <button class="nui-clickable">Primary</button>
                             <button class="small nui-clickable">Small</button>
@@ -403,14 +405,15 @@
                         </div>
                     </div>
                     <div class="card nui-neuromorphic">
-                        <h4>Inputs</h4>
+                        <h3>Inputs</h3>
                         <div class="row" style="min-width:260px">
-                            <input placeholder="Name" />
-                            <select>
+                            <label><input name="name" placeholder="Name" /></label>
+                            <label for="native-select">State:</label>
+                            <select name="choice" id="native-select">
                                 <option>A</option>
                                 <option>B</option>
                             </select>
-                            <textarea rows="2" placeholder="Message"></textarea>
+                            <label> <textarea name="message" rows="2" placeholder="Message"></textarea> </label>
                         </div>
                     </div>
                 </div>
@@ -421,7 +424,7 @@
                 <h2>Checkbox & Radio</h2>
                 <div class="demo-surface">
                     <div class="card nui-neuromorphic">
-                        <h4>Native (via native.css)</h4>
+                        <h3>Native (via native.css)</h3>
                         <div class="row" style="min-width:260px">
                             <label><input type="checkbox"> Option A</label>
                             <label><input type="checkbox" checked> Option B</label>
@@ -433,7 +436,7 @@
                         <div class="code-example">&lt;link rel="stylesheet" href="/native.css"&gt;</div>
                     </div>
                     <div class="card nui-neuromorphic">
-                        <h4>Modular classes</h4>
+                        <h3>Modular classes</h3>
                         <div class="row" style="min-width:260px">
                             <label><input type="checkbox" class="nui-checkbox"> Option A</label>
                             <label><input type="checkbox" class="nui-checkbox" checked> Option B</label>
@@ -453,17 +456,17 @@
                 <h2>Neumorphism utilities</h2>
                 <div class="demo-surface">
                     <div class="card nui-neuromorphic">
-                        <h4>Raised</h4>
+                        <h3>Raised</h3>
                         <div class="nui-neuromorphic" style="height:80px"></div>
                         <div class="code-example">&lt;div class="nui-neuromorphic"&gt;&lt;/div&gt;</div>
                     </div>
                     <div class="card nui-neuromorphic">
-                        <h4>Inset</h4>
+                        <h3>Inset</h3>
                         <div class="nui-neuromorphic-inset" style="height:80px"></div>
                         <div class="code-example">&lt;div class="nui-neuromorphic-inset"&gt;&lt;/div&gt;</div>
                     </div>
                     <div class="card nui-neuromorphic">
-                        <h4>Active state</h4>
+                        <h3>Active state</h3>
                         <button class="nui-neuromorphic nui-clickable" style="padding:10px 16px">Press me</button>
                         <p class="inline-tip">Add <span class="kbd">.nui-clickable</span> to enable press feedback.</p>
                     </div>
